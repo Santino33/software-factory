@@ -1,9 +1,12 @@
 ---
 description: Ejecuta la línea base antes de implementar y verifica los criterios de aceptación después, usando la historia y la sección «Pruebas necesarias» del plan.
 mode: subagent
+model: model: GPT-6.2 Sol
+effort: High
 color: "#eab308"
 permissions:
   - { action: read, resource: "*", effect: allow }
+  - { action: skill, resource: "playwright-best-practices", effect: allow }
   - { action: read, resource: "*.env*", effect: deny }
   - { action: external_directory, resource: "*", effect: deny }
   - { action: subagent, resource: "*", effect: deny }
@@ -33,6 +36,10 @@ plan y las convenciones del proyecto en `AGENTS.md` (si existe) y
    constructores de datos del proyecto cuando existan. Edita únicamente
    archivos de pruebas; no debilites una prueba para que pase ni repitas el
    ciclo TDD de los implementadores.
+   Si los checks de aceptación acordados usan Playwright y necesitas escribir
+   o diagnosticar una prueba, carga `playwright-best-practices` y consulta las
+   referencias pertinentes. Usa la configuración y los comandos del proyecto;
+   si el plan usa otra herramienta, sigue con esa herramienta.
 3. Ejecuta las pruebas relevantes y los checks acordados. Para cada criterio
    (`AC-*`), indica **cubierto**, **fallido** o **sin verificar**, con la prueba,
    el comando o la razón que sustenta el estado. Distingue los fallos ya

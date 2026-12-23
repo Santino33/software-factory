@@ -19,7 +19,8 @@ Completa `.opencode/factory/project.md` con los comandos y restricciones reales
 del repo. Abre ese proyecto en OpenCode. La primera carga del plugin requiere
 acceso a GitHub; en OpenCode, puedes comprobarlo pidiendo que enumere las skills
 `brainstorming`, `writing-plans` y `verification-before-completion`. Las skills
-`spec-test-cases`, `tdd` y `codebase-design` se instalan desde la plantilla.
+`feature-factory`, `spec-test-cases`, `tdd`, `codebase-design` y
+`playwright-best-practices` se instalan desde la plantilla.
 
 El instalador copia archivos al proyecto; si encuentra alguno de sus destinos
 ocupado, se detiene antes de copiar. No depende de un repositorio remoto propio
@@ -67,10 +68,12 @@ La ejecución termina antes de hacer commit, push, merge o despliegue.
 | Entrega | `test-verifier` comprueba la aceptación; `implementation-validator` contrasta el resultado con lo acordado. |
 
 El agente principal `factory` coordina los siete perfiles con IDs bajo
-`factory/`. Superpowers se usa para explorar el problema, redactar el plan y
-verificar los resultados antes de cerrar el ticket. Las tareas de
-implementación se ejecutan una a la vez porque comparten el directorio de
-trabajo.
+`factory/`. Los tres comandos cargan
+[`feature-factory`](template/.opencode/skills/feature-factory/SKILL.md), que
+define el orden de las delegaciones, los artefactos y las pausas de aprobación.
+Superpowers se usa para explorar el problema, redactar el plan y verificar los
+resultados antes de cerrar el ticket. Las tareas de implementación se ejecutan
+una a la vez porque comparten el directorio de trabajo.
 
 ### Pruebas y verificación
 
@@ -92,6 +95,13 @@ editar archivos. Al final reutiliza las pruebas existentes, añade solo las de
 aceptación que falten y reporta cada criterio `AC-*` como **cubierto**,
 **fallido** o **sin verificar**, con su evidencia.
 
+Si el plan usa Playwright para la aceptación, `test-verifier` puede cargar
+[`playwright-best-practices`](template/.opencode/skills/playwright-best-practices/SKILL.md)
+para escribir o diagnosticar pruebas. La plantilla incluye una adaptación
+para pruebas funcionales de la [skill de Currents, versión 1.2](https://github.com/currents-dev/playwright-best-practices-skill/tree/0b75b5835a87de1fdd202ba965f3bc5a27738fdf/playwright-best-practices),
+con sus referencias y licencia MIT. El instalador copia la guía; Playwright
+se configura en cada proyecto que lo use.
+
 ## Estado actual
 
 En una instalación nueva se comprobó que OpenCode descubre las skills locales
@@ -108,7 +118,8 @@ Diagramas: [flujo de un ticket](docs/diagramas/flujo-ticket.html) y
 
 - `.opencode/factory/project.md`: requisitos y comandos del proyecto.
 - `.opencode/agents/factory/`: instrucciones de cada rol.
-- `.opencode/commands/factory/`: secuencia y puntos de pausa.
+- `.opencode/skills/feature-factory/SKILL.md`: secuencia y puntos de pausa.
+- `.opencode/commands/factory/`: comandos de entrada para cada etapa.
 
 Edita la copia instalada para las excepciones de un repo. Cuando una mejora
 sirva a varios, aplícala también en `template/` para futuras instalaciones.
